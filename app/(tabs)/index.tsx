@@ -1,98 +1,179 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Stack } from 'expo-router';
+import React from 'react';
+import { Image, ImageBackground, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
-
-export default function HomeScreen() {
+export default function BiodataScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <SafeAreaView style={styles.container}>
+      <Stack.Screen options={{ title: 'My Biodata', headerTransparent: true, headerTintColor: '#fff' }} />
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      <ImageBackground 
+        source={{ uri: 'https://i.postimg.cc/MT36v2JM/background.jpg' }} 
+        style={styles.backgroundImage}
+        resizeMode='cover'
+      >
+      
+      <ScrollView contentContainerStyle={styles.scrollContainer}>
+        <View>
+          <Image 
+            source={{uri: 'https://i.postimg.cc/jjGnC76f/619f675f-72af-4a2b-900d-08367103b8f8.jpg'}} 
+            style={styles.avatarImage} 
+          />
+          <Text style={styles.name}>Jed Cyrus S. Juario</Text>
+          <Text style={styles.role}>Student / Athlete</Text>
+        </View>
+
+        {/* Info Cards */}
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>About Me</Text>
+          <Text style={styles.aboutme}>
+            I am a dedicated 3rd-year Bachelor of Science in Information Technology (BSIT) student 
+            at the University of Science and Technology of Southern Philippines (USTP- CDO).
+            </Text>
+            <View style={{ height: 20 }} />
+            <Text style={styles.aboutme}>
+            My journey is defined by a balance of technical academic pursuit and high-level athletics.
+            Having played tennis since the age of six, I developed a strong foundation of discipline and 
+            resilience that I now channel into the sport of Pickleball. My current ambition is to achieve 
+            professional status in the Pickleball circuit while concurrently advancing my expertise in the 
+            IT industry. 
+            </Text>
+            <View style={{ height: 20 }} />
+            <Text style={styles.aboutme}>
+            I thrive in environments that require focus, strategic thinking, and a commitment 
+            to continuous improvement both on the court and behind the screen.
+            </Text>
+        </View>
+
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Basic Information</Text>
+          <InfoRow label="Age" value="23" />
+          <InfoRow label="Location" value="Virginia Homes, Iponan, CDOC" />
+          <InfoRow label="Hobbies" value="Pickleball, Tennis, Photography" />
+        </View>
+
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Education</Text>
+          <InfoRow label="Elementary" value="Iponan Elementary School" />
+          <InfoRow label="G7 - G8" value="MOGCHS" />
+          <InfoRow label="G9 - G10" value="Corpus Christi School" />
+          <InfoRow label="G11 - Present" value="USTP-CDO" />
+        </View>
+
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Skills</Text>
+          <Text style={styles.skillText}>• Python</Text>
+          <Text style={styles.skillText}>• PC hardware assembly</Text>
+          <Text style={styles.skillText}>• UI/UX Design</Text>
+        </View>
+
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Contact Information</Text>
+          <InfoRow label="Phone Number" value="+639269673682" />
+          <InfoRow label="Email" value="juariojedcyrus@gmail.com" />
+          <InfoRow label="Facebook" value="Jed Cyrus Sagrado Juario" />
+        </View>
+
+        
+
+      </ScrollView>
+      </ImageBackground>
+    </SafeAreaView>
+  );
+}
+
+function InfoRow({ label, value }: { label: string; value: string }) {
+  return (
+    <View style={styles.row}>
+      <Text style={styles.label}>{label}:</Text>
+      <Text style={styles.value}>{value}</Text>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
+  container: {
+    flex: 1,
+  },
+  backgroundImage: {
+    flex: 1, 
+    width: '100%',
+    height: '100%',
+  },
+  scrollContainer: {
+    padding: 20,
+  },
+  header: {
     alignItems: 'center',
-    gap: 8,
+    marginBottom: 30,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  aboutme: {
+    fontSize: 15,
+    lineHeight: 20,
+    color: '#334155',
+    textAlign: 'justify',
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  
+  avatar: {
+    width: 100,
+    height: 100,
+    borderRadius: 50,
+    backgroundColor: '#6366f1',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 10,
   },
+  avatarImage: {
+    width: 150,           
+    height: 150,          
+    borderRadius: 75,     
+    borderWidth: 4,
+    borderColor: 'grey',
+  },
+  avatarText: {
+    color: 'white',
+    fontSize: 32,
+    fontWeight: 'bold',
+  },
+  name: {
+    fontSize: 24,
+    color: 'white',
+    fontWeight: 'bold',
+  },
+  role: {
+    fontSize: 16,
+    fontWeight:'bold',
+    color: '#fffcfc',
+  },
+  card: {
+    backgroundColor: 'rgba(255, 255, 255, 0.85)',
+    borderRadius: 12,
+    padding: 20,
+    marginBottom: 15,
+    borderWidth: 2,
+    borderColor: '#3a3a3a',
+  },
+  cardTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    marginBottom: 10,
+    color: '#111111',
+  },
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: 5,
+  },
+  label: {
+    fontWeight: '600',
+    color: '#19191a',
+  },
+  value: {
+    color: '#151616',
+  },
+  skillText: {
+    fontSize: 15,
+    color: '#111111',
+    marginBottom: 4,
+  }
 });
